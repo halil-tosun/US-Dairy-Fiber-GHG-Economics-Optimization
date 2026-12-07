@@ -6,3 +6,6 @@ DMI,23.0,2.8,,,kg/d,NASEM (2021) large multi-study dataset mean +/- SD
 Body weight,643,59,,,kg,NASEM (2021) large multi-study dataset mean +/- SD
 Whole-farm feed cost,,,10.26,11.64,USD/cwt,USDA ERS/Dairy Margin Coverage Program (Apr. 2026); University of Illinois FBFM (2024)
 Lactating-cow share of whole-farm feed expenditure,0.65,,,,fraction,Farm and Dairy; Hubbard Feeds extension benchmarks (herd raising own replacements: ~65% lactating / 30% heifers / 5% dry cows)
+Methane yield (US cows; Niu et al. 2018 Table 1),18.2,3.71,,,g CH4/kg DMI,Niu et al. (2018) Table 1 US records (mean +/- SD; mean milk 28.4 kg/d)
+Methane production (US cows; Niu et al. 2018 Table 1),340,109.3,,,g CH4/d,Niu et al. (2018) Table 1 US records (mean +/- SD; lower-producing cows than the modeled 38 kg/d cow)
+Lactating-cow share range tested,,,0.60,0.70,fraction,Assumption range around the 0.65 extension benchmark

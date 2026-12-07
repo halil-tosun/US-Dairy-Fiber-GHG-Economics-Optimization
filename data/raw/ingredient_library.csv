@@ -1,5 +1,5 @@
 ingredient,dm_pct,ndf_pct_dm,adf_pct_dm,cp_pct_dm,nel_mcal_kg_dm,price_usd_per_ton_asfed,is_forage,used_in_primary_model,price_source,composition_source
-Alfalfa haylage,45,40,32,20,1.30,195,TRUE,TRUE,USDA NASS Agricultural Prices (2026),NASEM (2021) feed library
+Alfalfa haylage,45,40,32,20,1.30,100.86,TRUE,TRUE,USDA NASS alfalfa hay price (195 $/ton at 87% DM) converted to a DM-equivalent price (0.247 $/kg DM) and applied to haylage at 45% DM (195*0.45/0.87),NASEM (2021) feed library
 Corn silage,35,45,26,8,1.55,52,TRUE,TRUE,University of Missouri Extension 2026 Corn Silage Planning Budget (G664); full economic cost basis,NASEM (2021) feed library
 Grass hay,88,58,35,11,1.20,145,TRUE,TRUE,USDA AMS/NASS grass hay national average (2026),NASEM (2021) feed library
 Corn grain ground,88,9,3,9,1.90,155,FALSE,TRUE,USDA NASS corn price (2026),NASEM (2021) feed library
