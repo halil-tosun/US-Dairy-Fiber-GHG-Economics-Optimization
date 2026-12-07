@@ -1,0 +1,9 @@
+price_basis,min_alfalfa,alfalfa_price_usd_kg_dm,iofc_cwt,cost_vs_unconstrained,ghg_intensity
+A: DM-equivalent hay price (0.247 $/kg DM),0%,0.247,14.64,0.0,0.2975
+A: DM-equivalent hay price (0.247 $/kg DM),10%,0.247,14.53,0.11,0.3007
+A: DM-equivalent hay price (0.247 $/kg DM),15%,0.247,14.44,0.19,0.3035
+A: DM-equivalent hay price (0.247 $/kg DM),20%,0.247,14.35,0.29,0.3065
+B: earlier basis (0.478 $/kg DM),0%,0.478,14.64,0.0,0.2975
+B: earlier basis (0.478 $/kg DM),10%,0.478,13.91,0.73,0.3007
+B: earlier basis (0.478 $/kg DM),15%,0.478,13.5,1.14,0.3035
+B: earlier basis (0.478 $/kg DM),20%,0.478,13.08,1.56,0.3065
