@@ -13,10 +13,12 @@ from pathlib import Path
 SCRIPTS = [
     "01_ingredient_library.py",
     "02_diet_optimization.py",
-    "03_external_validation.py",
+    "03_external_benchmarking.py",
     "04_sensitivity_analysis.py",
     "05_alfalfa_constraint.py",
     "06_ingredient_library_robustness.py",
+    "08_intake_compensation_bounds.py",
+    "09_price_uncertainty.py",
     "07_make_figures.py",
 ]
 
@@ -32,6 +34,6 @@ if __name__ == "__main__":
             sys.exit(result.returncode)
     print(f"\n{'=' * 70}\nAll {len(SCRIPTS)} scripts completed successfully in {time.time() - t0:.1f}s\n{'=' * 70}")
     print("\nOutputs written to:")
-    print("  output/   Table1-Table6 (.csv)")
-    print("  figures/  Figure1_frontier.png, Figure2_composition.png (300 DPI)")
+    print("  output/   Table1-Table8 (.csv)")
+    print("  figures/  Figure1-3 (300 DPI)")
     print("  data/processed/  frontier_5ingredient.json, frontier_7ingredient.json")

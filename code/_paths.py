@@ -1,59 +1,52 @@
 """
-_paths.py -- Shared path configuration and constants for this repository.
-
+_paths.py -- Shared path configuration and constants for this repository (v1.1.0).
 Not run directly. Imported by every numbered script in code/.
 """
 from pathlib import Path
 
-# ---- Repository-relative paths ----
 ROOT = Path(__file__).resolve().parents[1]
 DATA_RAW = ROOT / "data" / "raw"
 DATA_PROCESSED = ROOT / "data" / "processed"
 OUTPUT = ROOT / "output"
 FIGURES = ROOT / "figures"
-
 for p in (DATA_PROCESSED, OUTPUT, FIGURES):
     p.mkdir(parents=True, exist_ok=True)
 
-# ---- Fixed animal / production assumptions (held constant across all diet scenarios) ----
+# ---- Fixed animal / production assumptions (held constant across diet scenarios) ----
 BW = 650.0                 # body weight, kg
-MILK = 38.0                 # milk yield, kg/d
-FAT = 3.8                   # milk fat, %
-PROT_MILK = 3.1              # milk true protein, %
-NEM_COEF = 0.080             # NEmaintenance coefficient, Mcal/kg BW^0.75
-NEL_PER_KG_MILK = 0.74       # NEl per kg milk, Mcal/kg
-MILK_PRICE_CWT = 21.00       # USD/cwt, USDA NASS all-milk price (May 2026: $21.30/cwt)
+MILK = 38.0                # milk yield, kg/d
+FAT = 3.8                  # milk fat, %
+PROT_MILK = 3.1            # milk TRUE protein, %
+TRUE_TO_CRUDE = 0.93       # true protein = 0.93 x crude protein (Niu et al., 2018)
+NEM_COEF = 0.080           # NEmaintenance coefficient, Mcal/kg BW^0.75
+NEL_PER_KG_MILK = 0.74     # NEL per kg milk, Mcal/kg
+MILK_PRICE_CWT = 21.00     # USD/cwt
 PREMIX_USD_PER_COW_DAY = 0.55
+LB_PER_KG = 1.0
+KG_PER_CWT = 45.359237
 
 # ---- Methane / GWP constants ----
-MJ_PER_KG_CH4 = 55.65        # gross energy value of methane (Brouwer, 1965)
-GWP100_CH4 = 27.9            # 100-yr GWP, kg CO2e/kg CH4 (IPCC AR6, 2021)
+GWP100_CH4 = 27.9          # kg CO2e/kg CH4 (IPCC AR6, 2021)
+NIU_RMSPE = 0.186          # RMSPE of Niu et al. (2018) US methane-yield equation (Eq. 65), fraction of observed mean
+# Niu et al. (2018) US regional CH4 YIELD equation (Eq. 65, Suppl. Table S2), response in g CH4/kg DMI:
+#   yield = 13.3 + 0.118*NDF - 0.130*ECM + 2.20*MF - 1.71*MP + 0.00521*BW
+# NDF: dietary NDF (% DM); ECM: kg/d; MF: milk fat (%); MP: milk CRUDE protein (%); BW: kg.
+# NOTE: coefficients must be verified by the authors against Suppl. Table S2 of Niu et al. (2018).
+NIU_COEF = dict(b0=13.3, ndf=0.118, ecm=-0.130, mf=2.20, mp=-1.71, bw=0.00521)
 
-# ---- Optimization bounds (Methods, "Constrained Optimization Framework") ----
+# ---- Optimization bounds ----
 CP_MIN, CP_MAX = 0.160, 0.185
 FORAGE_MIN, FORAGE_MAX = 0.35, 0.65
-FORAGE_NDF_MIN = 0.20          # physically effective fiber floor, primary 5-ingredient model
-FORAGE_NDF_MIN_7ING = 0.15     # relaxed for the 7-ingredient robustness check (Table 6)
+FORAGE_NDF_MIN = 0.20      # forage-sourced NDF minimum (same in 5- and 7-ingredient analyses)
 SINGLE_FORAGE_CAP = 0.45
 CORNGRAIN_CAP = 0.40
 SBM_CAP = 0.20
 DDGS_CAP = 0.20
 SOYHULLS_CAP = 0.20
 
-# ---- NDF sweep points ----
-# Primary 5-ingredient model: NDF FLOOR swept from the rumen-safe minimum (28.0% DM)
-# to the upper end of the plausible commercial range (37.2% DM; ~2/3 SD above the
-# NASEM 2021 published mean of 34.1 +/- 4.6% DM).
-NDF_FLOOR_POINTS = [0.28, 0.30, 0.32, 0.322, 0.34, 0.35, 0.36, 0.37, 0.372]
+# ---- NDF scenario points ----
+NDF_POINTS = [0.28, 0.30, 0.32, 0.322, 0.34, 0.35, 0.36, 0.37, 0.372]
+NDF_FLOOR_POINTS = NDF_POINTS     # backward-compatible name
+NDF_LIKE_FOR_LIKE = [0.28, 0.30, 0.32, 0.34, 0.36, 0.372]
 
-# 7-ingredient robustness check: NDF CEILING swept (direction reverses -- see
-# docs/CODEBOOK.md -- because soybean hulls shift the unconstrained economic
-# optimum to a much higher crude-NDF composition than the 5-ingredient model).
-# Note: 40.0% is intentionally omitted -- it produces an identical solution to
-# 41.7% (both hit the DDGS/soybean-hulls inclusion ceilings), so the manuscript's
-# Table 6 reports only the six distinct points below.
-NDF_CEILING_POINTS_7ING = [0.30, 0.32, 0.34, 0.36, 0.38, 0.417]
-
-# ---- Reproducibility ----
-SEED = 42  # not used for randomness in this deterministic-optimization study;
-           # retained for consistency with SciPy solver initialization ordering.
+SEED = 42

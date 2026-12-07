@@ -1,75 +1,27 @@
 """
-05_alfalfa_constraint.py
-
-Because alfalfa haylage does not enter the unconstrained cost-minimizing
-solution at any tested price level (04_sensitivity_analysis.py), this
-script re-solves the optimization at the nutritionally optimal NDF floor
-(28.0% DM) with a minimum alfalfa-inclusion constraint imposed at levels
-consistent with common industry practice, quantifying the IOFC cost
-(Results, "Economic Cost of Alfalfa Inclusion").
-
-Produces output/Table5_alfalfa_cost.csv.
+05_alfalfa_constraint.py (v1.1.0) -- IOFC cost of a minimum alfalfa haylage inclusion at the 28.0% NDF
+floor, under two price bases: (A) DM-equivalent of the NASS hay price (0.247 $/kg DM; primary) and
+(B) the earlier as-fed haylage basis (0.478 $/kg DM). Produces output/Table5_alfalfa_cost.csv
 """
-import numpy as np
 import pandas as pd
-from scipy.optimize import minimize
-from _paths import DATA_RAW, OUTPUT, CP_MIN, CP_MAX, FORAGE_MIN, FORAGE_MAX, \
-    FORAGE_NDF_MIN, SINGLE_FORAGE_CAP, CORNGRAIN_CAP, SBM_CAP
-from _calc import diet_stats
-
-df = pd.read_csv(DATA_RAW / "ingredient_library.csv")
-df = df[df["used_in_primary_model"]].reset_index(drop=True)
-NAMES = df["ingredient"].tolist()
-IDX = {n: i for i, n in enumerate(NAMES)}
-NDF = df["ndf_pct_dm"].values / 100
-ADF = df["adf_pct_dm"].values / 100
-CP = df["cp_pct_dm"].values / 100
-NEL = df["nel_mcal_kg_dm"].values
-PRICE = (df["price_usd_per_ton_asfed"] / 907.185 / (df["dm_pct"] / 100)).values
-FORAGE_MASK = df["is_forage"].values.astype(bool)
-i_alfalfa, i_cornsil, i_grasshay = IDX["Alfalfa haylage"], IDX["Corn silage"], IDX["Grass hay"]
-i_corngrain, i_sbm = IDX["Corn grain ground"], IDX["Soybean meal 48pct CP"]
-
-NDF_FLOOR = 0.28
-
-
-def neg_iofc(x):
-    return -diet_stats(x, NDF, ADF, CP, NEL, PRICE, FORAGE_MASK)["iofc_d"]
-
-
-def solve(min_alfalfa):
-    cons = [
-        {"type": "eq", "fun": lambda x: np.sum(x) - 1.0},
-        {"type": "ineq", "fun": lambda x: (CP @ x) - CP_MIN},
-        {"type": "ineq", "fun": lambda x: CP_MAX - (CP @ x)},
-        {"type": "ineq", "fun": lambda x: (x[i_alfalfa] + x[i_cornsil] + x[i_grasshay]) - FORAGE_MIN},
-        {"type": "ineq", "fun": lambda x: FORAGE_MAX - (x[i_alfalfa] + x[i_cornsil] + x[i_grasshay])},
-        {"type": "ineq", "fun": lambda x: (NDF @ x) - NDF_FLOOR},
-        {"type": "ineq", "fun": lambda x: float((NDF * FORAGE_MASK) @ x) - FORAGE_NDF_MIN},
-        {"type": "ineq", "fun": lambda x: CORNGRAIN_CAP - x[i_corngrain]},
-        {"type": "ineq", "fun": lambda x: SBM_CAP - x[i_sbm]},
-        {"type": "ineq", "fun": lambda x: SINGLE_FORAGE_CAP - x[i_cornsil]},
-        {"type": "ineq", "fun": lambda x: SINGLE_FORAGE_CAP - x[i_grasshay]},
-        {"type": "ineq", "fun": lambda x: x[i_alfalfa] - min_alfalfa},
-    ]
-    x0 = np.array([max(min_alfalfa, 0.1), 0.2, 0.1, 0.35, 0.15])
-    x0 = x0 / x0.sum()
-    r = minimize(neg_iofc, x0, method="SLSQP", bounds=[(0, 1)] * 5, constraints=cons,
-                 options={"maxiter": 1000, "ftol": 1e-12})
-    return diet_stats(r.x, NDF, ADF, CP, NEL, PRICE, FORAGE_MASK)
-
-
+from _paths import OUTPUT
+from _opt import Library, solve, stats
+L = Library(); ia = L.I["Alfalfa haylage"]
 if __name__ == "__main__":
     rows = []
-    base = solve(0.0)
-    for min_alfalfa, label in [(0.0, "0% (unconstrained economic optimum)"), (0.10, "10%"),
-                                (0.15, "15% (typical industry minimum)"), (0.20, "20%")]:
-        s = solve(min_alfalfa)
-        cost = base["iofc_cwt"] - s["iofc_cwt"]
-        rows.append(dict(min_alfalfa_share=label, resulting_iofc_cwt=round(s["iofc_cwt"], 2),
-                          cost_vs_unconstrained_cwt=round(cost, 2)))
-        print(f"min alfalfa={label:35s}: IOFC=${s['iofc_cwt']:.2f}/cwt, cost=${cost:.2f}/cwt")
-
-    df_out = pd.DataFrame(rows)
-    df_out.to_csv(OUTPUT / "Table5_alfalfa_cost.csv", index=False)
-    print(f"\nWrote {OUTPUT / 'Table5_alfalfa_cost.csv'}")
+    for label, price in [("A: DM-equivalent hay price (0.247 $/kg DM)", L.price_ton.copy()),
+                         ("B: earlier basis (0.478 $/kg DM)", L.price_ton.copy())]:
+        if label.startswith("B"): price[ia] = 195 / 1.0
+        pk = L.price_kg_dm(price); base = None
+        for m in (0.0, 0.10, 0.15, 0.20):
+            x = solve(L, price_kg=pk, ndf_floor=0.28, min_alfalfa=m); s = stats(L, x, pk)
+            base = s["iofc_cwt"] if base is None else base
+            rows.append(dict(price_basis=label, min_alfalfa=f"{m:.0%}", alfalfa_price_usd_kg_dm=round(pk[ia], 3),
+                             iofc_cwt=round(s["iofc_cwt"], 2), cost_vs_unconstrained=round(base - s["iofc_cwt"], 2),
+                             ghg_intensity=round(s["ghg_intensity"], 4)))
+    df = pd.DataFrame(rows); df.to_csv(OUTPUT / "Table5_alfalfa_cost.csv", index=False); print(df.to_string(index=False))
+    # price at which alfalfa first enters the unconstrained 28% solution
+    for p in (0.247, 0.20, 0.17, 0.15, 0.13, 0.11):
+        price = L.price_ton.copy(); price[ia] = p * 907.185 * 0.45
+        x = solve(L, price_kg=L.price_kg_dm(price), ndf_floor=0.28)
+        print(f"alfalfa at {p:.3f} $/kg DM -> inclusion {x[ia]*100:.1f}%")
