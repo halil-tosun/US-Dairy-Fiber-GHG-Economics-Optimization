@@ -1,3 +1,11 @@
+> **Version 1.1.0 (revision).** This package was corrected and extended in response to peer review.
+> Principal changes: (1) the Niu et al. (2018) US equation is a methane *yield* equation (g CH4/kg DMI);
+> daily methane is now yield x DMI (v1.0.0 treated the output as MJ/d); (2) the alfalfa price is now a
+> dry-matter-equivalent of the NASS hay price; (3) Table 6 uses identical constraints and NDF points for the
+> 5- and 7-ingredient libraries; (4) new scripts 08 (intake-compensation bounds) and 09 (price uncertainty);
+> (5) `03_external_validation.py` was renamed `03_external_benchmarking.py`. See `CHANGELOG.md`.
+> Numerical results in this version supersede v1.0.0.
+
 # DATA_DESCRIPTION
 
 ## Overview

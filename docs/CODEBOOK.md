@@ -1,3 +1,11 @@
+> **Version 1.1.0 (revision).** This package was corrected and extended in response to peer review.
+> Principal changes: (1) the Niu et al. (2018) US equation is a methane *yield* equation (g CH4/kg DMI);
+> daily methane is now yield x DMI (v1.0.0 treated the output as MJ/d); (2) the alfalfa price is now a
+> dry-matter-equivalent of the NASS hay price; (3) Table 6 uses identical constraints and NDF points for the
+> 5- and 7-ingredient libraries; (4) new scripts 08 (intake-compensation bounds) and 09 (price uncertainty);
+> (5) `03_external_validation.py` was renamed `03_external_benchmarking.py`. See `CHANGELOG.md`.
+> Numerical results in this version supersede v1.0.0.
+
 # CODEBOOK
 
 ## Analytical Workflow
@@ -63,8 +71,8 @@ available to the optimizer.
 | Net energy for maintenance | NE_m (Mcal/d) = 0.080\u00d7BW^0.75 | NASEM, 2021 |
 | Net energy for lactation | NE_l (Mcal/d) = Milk\u00d70.74 | NASEM, 2021 |
 | Dry matter intake (dilution of maintenance) | DMI = (NE_m + NE_l) / Diet NEL density | Bauman and Currie, 1980 |
-| Enteric methane | CH4 (MJ/d) = 13.3 + 0.118\u00d7NDF \u2212 0.130\u00d7ECM + 2.20\u00d7MF \u2212 1.71\u00d7CP + 0.00521\u00d7BW | Niu et al., 2018 |
-| Methane mass | CH4 (kg/d) = CH4(MJ/d) / 55.65 | Brouwer, 1965 (gross energy value of methane) |
+| Enteric methane yield | CH4 yield (g/kg DMI) = 13.3 + 0.118*NDF - 0.130*ECM + 2.20*MF - 1.71*MP + 0.00521*BW (MP = milk crude protein, %) | Niu et al. (2018), US equation (Eq. 65, Suppl. Table S2); coefficients to be verified against S2 |
+| Methane mass | CH4 (g/d) = yield x DMI | Niu et al. (2018); the 55.65 MJ/kg conversion is no longer used |
 | GHG intensity | kg CO2e/kg FPCM = CH4(kg/d)\u00d727.9 / FPCM | IPCC AR6 (2021), GWP100 |
 | Feed cost | $/d = DMI\u00d7\u03a3(x_i\u00d7Price_i) + Premix | This study |
 | Income over feed cost | IOFC = Milk revenue \u2212 Feed cost | This study |
