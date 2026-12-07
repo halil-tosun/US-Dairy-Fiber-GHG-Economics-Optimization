@@ -1,5 +1,32 @@
 # CHANGELOG
 
+## Version 1.1.0 (revision, November 2026)
+
+### Corrected
+- **Methane equation.** The Niu et al. (2018) US equation (Eq. 65) predicts methane yield in g CH4/kg DMI. v1.0.0
+  treated the output as MJ CH4/d and divided by 55.65 MJ/kg. Daily methane is now yield x DMI (g/d). GHG intensity
+  at 28.0% -> 37.2% NDF changes from 0.2450 -> 0.2599 to 0.2975 -> 0.3492 kg CO2e/kg FPCM (+6.1% -> +17.4%).
+  IOFC results are unaffected.
+- **Methane predictors.** ECM now uses Niu's definition (7.65 x true protein yield); the protein predictor is milk
+  crude protein (true protein / 0.93).
+- **Alfalfa price.** NASS price is for dry hay (87% DM). It is converted to a DM-equivalent price (0.247 $/kg DM)
+  and applied to haylage (45% DM). The earlier basis (0.478 $/kg DM) is retained as a sensitivity scenario (Table 5).
+- **Table 6.** Both libraries now use identical constraints (forage-NDF >= 20%, no 25% total-NDF minimum) and
+  identical NDF points (equality constraint). The v1.0.0 constraints are kept as scenario C to isolate their effect.
+  The mislabelled "41.7% unconstrained" row (realized NDF was 38.3% under v1.0.0 constraints) is removed.
+- Reference NDF points are now computed (script 02): lowest permitted NDF 24.4%, unconstrained cost-minimizing 24.8%.
+  The 28.0% start of the sweep is a scenario boundary, not a computed minimum.
+- Sensitivity script no longer hard-codes milk yield; alfalfa script uses multi-start solves with feasibility checks.
+- All scripts now share one optimizer (`_opt.py`).
+
+### Added
+- `08_intake_compensation_bounds.py` (Table 7), `09_price_uncertainty.py` (Table 8, Monte Carlo, N = 200),
+  Figure 3, box-whisker overlay in Figure 1, methane benchmarking rows in Table 3 and a 60-70% sensitivity
+  range for the lactating-cow share of whole-farm feed cost.
+
+---
+
+
 All notable changes to this reproducibility package will be documented in
 this file.
 

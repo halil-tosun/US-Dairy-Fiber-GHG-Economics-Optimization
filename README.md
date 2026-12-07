@@ -1,3 +1,11 @@
+> **Version 1.1.0 (revision).** This package was corrected and extended in response to peer review.
+> Principal changes: (1) the Niu et al. (2018) US equation is a methane *yield* equation (g CH4/kg DMI);
+> daily methane is now yield x DMI (v1.0.0 treated the output as MJ/d); (2) the alfalfa price is now a
+> dry-matter-equivalent of the NASS hay price; (3) Table 6 uses identical constraints and NDF points for the
+> 5- and 7-ingredient libraries; (4) new scripts 08 (intake-compensation bounds) and 09 (price uncertainty);
+> (5) `03_external_benchmarking.py` was renamed `03_external_benchmarking.py`. See `CHANGELOG.md`.
+> Numerical results in this version supersede v1.0.0.
+
 # Quantifying the Economic Cost of Reducing Dietary Fiber to Mitigate Greenhouse Gas Emissions in U.S. Dairy Cattle
 
 ## Reproducibility Package
@@ -43,12 +51,12 @@ This repository follows open science and computational reproducibility
 principles and includes:
 
 - Complete Python source code for the full constrained-optimization
-  pipeline: diet formulation, external validation, price-sensitivity
+  pipeline: diet formulation, external benchmarking, price-sensitivity
   analysis, an alfalfa-inclusion cost analysis, and a seven-ingredient
   byproduct-feed robustness check
 - A supplementary, formula-auditable Excel workbook implementing the
   same calculations for cell-by-cell inspection (`excel_model/`)
-- The ingredient composition/price library and external validation
+- The ingredient composition/price library and external benchmarking
   benchmark data used as model inputs
 - All six result tables and two figures reported in the manuscript
 - Comprehensive documentation of the model equations, constraints, and
@@ -66,7 +74,7 @@ US-Dairy-Fiber-GHG-Economics-Optimization/
 │   ├── _calc.py                                # shared calculation functions (methane, milk, DMI, economics)
 │   ├── 01_ingredient_library.py                 # Table 1
 │   ├── 02_diet_optimization.py                  # Table 2 (primary 5-ingredient frontier) -- CORE ANALYSIS
-│   ├── 03_external_validation.py                # Table 3
+│   ├── 03_external_benchmarking.py                # Table 3
 │   ├── 04_sensitivity_analysis.py                # Table 4 (price tornado)
 │   ├── 05_alfalfa_constraint.py                  # Table 5
 │   ├── 06_ingredient_library_robustness.py       # Table 6 (7-ingredient byproduct-feed check)
@@ -134,7 +142,7 @@ python run_all.py
 
 This reproduces the complete analytical workflow: the ingredient
 library (Table 1), the core constrained-optimization frontier across the
-primary five-ingredient model (Table 2), external validation against
+primary five-ingredient model (Table 2), external benchmarking against
 published benchmarks (Table 3), price-sensitivity analysis (Table 4),
 the minimum-alfalfa-inclusion cost analysis (Table 5), the
 seven-ingredient byproduct-feed robustness check (Table 6), and Figures
@@ -151,7 +159,7 @@ anywhere in this package, so every run produces identical output (see
 |---|---|
 | `01_ingredient_library.py` | Table 1 (ingredient composition and price) |
 | `02_diet_optimization.py` | Table 2 (primary 5-ingredient diet composition and outcomes frontier) -- **core analysis** |
-| `03_external_validation.py` | Table 3 (validation against published NASEM and USDA ARMS/FBFM benchmarks) |
+| `03_external_benchmarking.py` | Table 3 (validation against published NASEM and USDA ARMS/FBFM benchmarks) |
 | `04_sensitivity_analysis.py` | Table 4 (\u00b120% ingredient price / \u00b110% milk price sensitivity) |
 | `05_alfalfa_constraint.py` | Table 5 (economic cost of minimum alfalfa inclusion) |
 | `06_ingredient_library_robustness.py` | Table 6 (7-ingredient byproduct-feed robustness check) |
