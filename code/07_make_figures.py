@@ -37,8 +37,8 @@ cg = [f["share_Corn grain ground"] * 100 for f in fr]; sb = [f["share_Soybean me
 fig, ax = plt.subplots(figsize=(6.5, 4.5), dpi=300)
 ax.stackplot(ndf, ci, gh, cg, sb, labels=["Corn silage", "Grass hay", "Corn grain", "Soybean meal"],
              colors=["#1b6ca8", "#5fa8d3", "#d9782d", "#f2c288"], edgecolor="white", linewidth=.7)
-ax.axvline(34.5, color="#333333", ls="--", lw=.9)
-ax.annotate("Corn silage share\nbegins to decline\n(about 34.5% NDF)", xy=(34.5, 90), xytext=(35.0, 88), fontsize=8, color="#333333")
+ax.axvline(34.82, color="#333333", ls="--", lw=.9)
+ax.annotate("Total forage reaches 65%;\ncorn silage begins to decline\n(34.8% NDF)", xy=(34.82, 90), xytext=(35.0, 86.5), fontsize=8, color="#333333")
 ax.set_xlabel("Dietary NDF floor (% DM)", fontsize=10); ax.set_ylabel("Ingredient inclusion (% of diet DM)", fontsize=10)
 ax.set_xlim(28, 37.2); ax.set_ylim(0, 100)
 ax.legend(loc="lower center", bbox_to_anchor=(.5, -.32), ncol=4, fontsize=8, frameon=False)

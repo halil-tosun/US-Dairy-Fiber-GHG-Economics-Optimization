@@ -5,7 +5,7 @@ equality constraint), so differences are attributable to the added ingredients o
 Scenarios:
   A  5 ingredients, common constraints (primary analysis)
   B  7 ingredients (+DDGS, soybean hulls), common constraints
-  C  7 ingredients with the constraints used in v1.0.0 (forage-NDF >= 15%, total NDF >= 25%) -> isolates
+  C  7 ingredients with the forage-sourced NDF minimum relaxed from 20% to 15% (all else as B) -> isolates
      the effect of changing constraints
   D  B with soybean hull price from 110 to 185 $/ton as-fed
 Outputs: output/Table6_ingredient_library_robustness.csv, output/Table6b_hull_price.csv,
@@ -32,7 +32,7 @@ if __name__ == "__main__":
     rows, T = [], NDF_LIKE_FOR_LIKE
     scen = {"A: 5 ingredients, common constraints": (L5, {}),
             "B: 7 ingredients, common constraints": (L7, {}),
-            "C: 7 ingredients, v1.0.0 constraints (forage-NDF>=15%, NDF>=25%)": (L7, dict(forage_ndf_min=0.15))}
+            "C: 7 ingredients, forage-sourced NDF minimum relaxed from 20% to 15%": (L7, dict(forage_ndf_min=0.15))}
     save = {}
     for k, (L, kw) in scen.items():
         res = run(L, T, **kw); save[k] = res
