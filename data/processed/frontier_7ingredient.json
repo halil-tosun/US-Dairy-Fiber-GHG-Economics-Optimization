@@ -327,7 +327,7 @@
    "forage_ndf": 0.20000000000000165
   }
  ],
- "C: 7 ingredients, v1.0.0 constraints (forage-NDF>=15%, NDF>=25%)": [
+ "C: 7 ingredients, forage-sourced NDF minimum relaxed from 20% to 15%": [
   {
    "ndf_target": 0.28,
    "x": [
