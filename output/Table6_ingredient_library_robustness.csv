@@ -11,9 +11,9 @@ scenario,ndf_pct,ghg_intensity,iofc_cwt,dmi,share_Alfalfa haylage,share_Corn sil
 "B: 7 ingredients, common constraints",34.0,0.3058,15.3,22.1,0.0,0.444,0.0,0.211,0.078,0.2,0.067
 "B: 7 ingredients, common constraints",36.0,0.3112,15.31,22.2,0.0,0.444,0.0,0.179,0.075,0.2,0.101
 "B: 7 ingredients, common constraints",37.2,0.3145,15.31,22.3,0.0,0.444,0.0,0.16,0.074,0.2,0.122
-"C: 7 ingredients, v1.0.0 constraints (forage-NDF>=15%, NDF>=25%)",28.0,0.2868,15.31,21.6,0.0,0.35,0.0,0.349,0.079,0.2,0.022
-"C: 7 ingredients, v1.0.0 constraints (forage-NDF>=15%, NDF>=25%)",30.0,0.292,15.32,21.7,0.0,0.35,0.0,0.317,0.076,0.2,0.056
-"C: 7 ingredients, v1.0.0 constraints (forage-NDF>=15%, NDF>=25%)",32.0,0.2972,15.33,21.8,0.0,0.35,0.0,0.285,0.074,0.2,0.091
-"C: 7 ingredients, v1.0.0 constraints (forage-NDF>=15%, NDF>=25%)",34.0,0.3024,15.35,21.9,0.0,0.35,0.0,0.254,0.071,0.2,0.125
-"C: 7 ingredients, v1.0.0 constraints (forage-NDF>=15%, NDF>=25%)",36.0,0.3077,15.36,22.0,0.0,0.35,0.0,0.222,0.068,0.2,0.16
-"C: 7 ingredients, v1.0.0 constraints (forage-NDF>=15%, NDF>=25%)",37.2,0.3109,15.36,22.0,0.0,0.35,0.0,0.203,0.067,0.2,0.18
+"C: 7 ingredients, forage-sourced NDF minimum relaxed from 20% to 15%",28.0,0.2868,15.31,21.6,0.0,0.35,0.0,0.349,0.079,0.2,0.022
+"C: 7 ingredients, forage-sourced NDF minimum relaxed from 20% to 15%",30.0,0.292,15.32,21.7,0.0,0.35,0.0,0.317,0.076,0.2,0.056
+"C: 7 ingredients, forage-sourced NDF minimum relaxed from 20% to 15%",32.0,0.2972,15.33,21.8,0.0,0.35,0.0,0.285,0.074,0.2,0.091
+"C: 7 ingredients, forage-sourced NDF minimum relaxed from 20% to 15%",34.0,0.3024,15.35,21.9,0.0,0.35,0.0,0.254,0.071,0.2,0.125
+"C: 7 ingredients, forage-sourced NDF minimum relaxed from 20% to 15%",36.0,0.3077,15.36,22.0,0.0,0.35,0.0,0.222,0.068,0.2,0.16
+"C: 7 ingredients, forage-sourced NDF minimum relaxed from 20% to 15%",37.2,0.3109,15.36,22.0,0.0,0.35,0.0,0.203,0.067,0.2,0.18
