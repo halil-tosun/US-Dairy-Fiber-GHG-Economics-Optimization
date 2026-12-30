@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Version 1.1.1 (second revision, December 2026)
+- Figure 2 annotation corrected: total forage reaches its 65% maximum, and corn silage falls below its 45% cap, at 34.8% dietary NDF
+  (previously labelled "about 34.5% NDF"). Verified by bisection on the NDF floor with the existing optimizer.
+- Scenario C of the ingredient-library comparison relabelled: it differs from scenario B only in the forage-sourced NDF minimum
+  (15% instead of 20%). The total NDF minimum of 25% in the earlier label was redundant at fixed total NDF and was never applied.
+- No numerical result changed: all output tables are reproduced identically (script `run_all.py`).
+
 ## Version 1.1.0 (revision, November 2026)
 
 ### Corrected
